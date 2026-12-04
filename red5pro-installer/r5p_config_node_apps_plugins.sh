@@ -180,8 +180,12 @@ config_node_apps_plugins(){
         if [[ "$NODE_CLOUDSTORAGE_POSTPROCESSOR_ENABLE" == "true" ]]; then
 
             if [[ "$NODE_CLOUDSTORAGE_POSTPROCESSOR_MP4_ENABLE" == "true" ]]; then
-                PACKAGES=("${PACKAGES_DEFAULT[@]}")
-                install_pkg
+                log_i "Install ffmpeg"
+                apt-get -y update --fix-missing &> /dev/null
+                if ! apt-get install -y ffmpeg &> /dev/null; then
+                    log_e "Failed to install ffmpeg. Exiting."
+                    exit 1
+                fi
                 log_i "Config Digital Ocean Cloudstorage plugin - PostProcessor to FLV and MP4: $RED5_HOME/conf/red5-common.xml"
 
                 STR1='<property name="writerPostProcessors">\n<set>\n<value>com.red5pro.media.processor.OrientationPostProcessor</value>\n<value>com.red5pro.media.processor.DOUploaderPostProcessor</value>\n</set>\n</property>'
