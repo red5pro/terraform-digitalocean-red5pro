@@ -1,0 +1,14 @@
+# Accepted HIGH/CRITICAL trivy findings. New findings fail the SAST job.
+# Remove an entry once it is fixed.
+misconfigurations:
+  # Firewalls open streaming and API ports to clients and allow all egress.
+  - id: DIG-0001
+    paths:
+      - "main.tf"
+  - id: DIG-0003
+    paths:
+      - "main.tf"
+  # The load balancer keeps an HTTP entry on port 80 next to HTTPS.
+  - id: DIG-0002
+    paths:
+      - "main.tf"
