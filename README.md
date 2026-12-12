@@ -485,6 +485,20 @@ output "module_output" {
 > - To activate HTTPS/SSL, you need to add a DNS A record for the public IP address of your Red5 Pro server or Stream Manager 2.0.
 ---
 
+## Instance metadata protection
+
+- The Stream Manager installs `red5-block-imds.service`. It adds a `DOCKER-USER` iptables rule that drops all container traffic to `169.254.169.254`, so the Stream Manager containers cannot read the droplet metadata. Metadata access from the host itself keeps working. `sm.service` does not start without this rule.
+- Existing deployments: the rule applies only to Stream Managers created by a new deployment. To add it to a running Stream Manager, copy `red5pro-installer/red5-block-imds.service` and `red5pro-installer/sm.service` to it and run:
+
+```bash
+sudo cp red5-block-imds.service /etc/systemd/system/
+sudo cp sm.service /lib/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now red5-block-imds.service
+```
+
+---
+
 ## Red5 AI Skills
 
 Use the **Red5 AI skills** to help your AI coding assistant build real-time video applications with Red5 Pro and Red5 Cloud, with guidance grounded in Red5 documentation. [Download the skill from GitHub](https://github.com/red5pro/red5pro-skills) or install it by running `npx red5pro-skills` in your terminal.
